@@ -1,4 +1,4 @@
-name: Novalend Frontend CI + Deploy (Vercel)
+name: Novalend Frontend CI
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -27,14 +28,3 @@ jobs:
 
       - name: Build project
         run: npm run build
-
-  deploy:
-    # Only run deployment if build succeeded AND it’s a push to staging
-    needs: build
-    if: github.ref == 'refs/heads/staging'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to Vercel
-        run: |
-          npm install -g vercel
-          vercel --token=${{ secrets.VERCEL_TOKEN }} --prod --confirm --scope=${{ secrets.VERCEL_SCOPE }}
